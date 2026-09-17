@@ -67,218 +67,252 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        // --- DATA SECTION ---
-        // Kitaptaki konuları Türkçe'ye çevirip modüllere ayırdık.
+        // --- TRANSLATION DICTIONARY ---
+        const t = {
+            tr: {
+                appTitle: "Matematik App",
+                subtitle: "Bölünebilme & Asal Sayılar",
+                topics: "Konular",
+                theory: "Konu Anlatımı",
+                theoryDesc: "Konu Anlatımı ve İnteraktif Egzersizler",
+                exercise: "Egzersiz",
+                question: "Soru",
+                correct: "🎉 Doğru!",
+                wrong: "❌ Yanlış!",
+                nextBtn: "Sıradaki Soru →",
+                resultsBtn: "Sonuçları Gör",
+                congrats: "Tebrikler!",
+                completedText: "Bu bölümdeki testleri tamamladın.",
+                retryBtn: "Tekrar Çöz",
+                score: "Skor",
+                langToggle: "🇩🇪 DE",
+                langSwitchText: "Almancaya Geç"
+            },
+            de: {
+                appTitle: "Mathe-App",
+                subtitle: "Teilbarkeit & Primzahlen",
+                topics: "Themen",
+                theory: "Erklärungen",
+                theoryDesc: "Erklärungen und Interaktive Übungen",
+                exercise: "Übung",
+                question: "Frage",
+                correct: "🎉 Richtig!",
+                wrong: "❌ Falsch!",
+                nextBtn: "Nächste Frage →",
+                resultsBtn: "Ergebnisse ansehen",
+                congrats: "Herzlichen Glückwunsch!",
+                completedText: "Du hast die Tests in diesem Abschnitt abgeschlossen.",
+                retryBtn: "Noch einmal versuchen",
+                score: "Punktzahl",
+                langToggle: "🇹🇷 TR",
+                langSwitchText: "Auf Türkisch wechseln"
+            }
+        };
+
+        // --- BILINGUAL DATA SECTION ---
         const lessonsData = [
             {
                 id: 'temel',
-                title: 'Çarpanlar ve Katlar',
                 icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
                 color: 'blue',
-                content: (
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Çarpanlar (Bölenler) ve Katlar</h2>
-                        <p className="text-gray-700">Bir a sayısının <strong>çarpanı (böleni)</strong>, o sayıyı kalansız bölen doğal sayılardır.</p>
-                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                            <h3 className="font-semibold text-blue-800">Örnek: 12'nin Çarpanları</h3>
-                            <p>12'yi tam bölen sayılar: <strong>1, 2, 3, 4, 6, 12</strong>. Bunlar 12'nin çarpanlarıdır (bölenleridir).</p>
+                title: { tr: 'Çarpanlar ve Katlar', de: 'Teiler und Vielfache' },
+                content: {
+                    tr: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Çarpanlar (Bölenler) ve Katlar</h2>
+                            <p className="text-gray-700">Bir a sayısının <strong>çarpanı (böleni)</strong>, o sayıyı kalansız bölen doğal sayılardır.</p>
+                            <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                <h3 className="font-semibold text-blue-800">Örnek: 12'nin Çarpanları</h3>
+                                <p>12'yi tam bölen sayılar: <strong>1, 2, 3, 4, 6, 12</strong>. Bunlar 12'nin çarpanlarıdır (bölenleridir).</p>
+                            </div>
+                            <p className="text-gray-700">Bir b sayısının <strong>katları</strong>, o sayının 1, 2, 3... ile çarpılmasıyla elde edilen sayılardır.</p>
+                            <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+                                <h3 className="font-semibold text-green-800">Örnek: 4'ün Katları</h3>
+                                <p>4, 8, 12, 16, 20, 24... şeklinde sonsuza kadar gider.</p>
+                            </div>
+                            <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500 mt-4">
+                                <p className="font-semibold text-yellow-800">⚠️ Unutma!</p>
+                                <p className="text-sm">Bir sayının çarpanları sınırlıdır ve sayıdan büyük olamaz. Ancak katları sonsuzdur ve sayıdan küçük olamaz.</p>
+                            </div>
                         </div>
-                        <p className="text-gray-700">Bir b sayısının <strong>katları</strong>, o sayının 1, 2, 3... ile çarpılmasıyla elde edilen sayılardır.</p>
-                        <div className="bg-green-50 p-4 rounded-lg border border-green-100">
-                            <h3 className="font-semibold text-green-800">Örnek: 4'ün Katları</h3>
-                            <p>4, 8, 12, 16, 20, 24... şeklinde sonsuza kadar gider.</p>
+                    ),
+                    de: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Teiler und Vielfache</h2>
+                            <p className="text-gray-700">Ein <strong>Teiler</strong> einer Zahl a ist jede natürliche Zahl, durch die a ohne Rest teilbar ist.</p>
+                            <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                <h3 className="font-semibold text-blue-800">Beispiel: Teiler von 12</h3>
+                                <p>Die Teiler von 12 sind: <strong>1, 2, 3, 4, 6, 12</strong>. Bei der Division durch diese Zahlen bleibt kein Rest.</p>
+                            </div>
+                            <p className="text-gray-700">Die <strong>Vielfachen</strong> einer Zahl b sind alle Zahlen, die man erhält, wenn man b mit 1, 2, 3... multipliziert.</p>
+                            <div className="bg-green-50 p-4 rounded-lg border border-green-100">
+                                <h3 className="font-semibold text-green-800">Beispiel: Vielfache von 4</h3>
+                                <p>4, 8, 12, 16, 20, 24... Es gibt unendlich viele Vielfache.</p>
+                            </div>
+                            <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500 mt-4">
+                                <p className="font-semibold text-yellow-800">⚠️ Merke!</p>
+                                <p className="text-sm">Teiler sind kleiner oder gleich der Zahl. Vielfache sind gleich groß oder größer als die Zahl.</p>
+                            </div>
                         </div>
-                        <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500 mt-4">
-                            <p className="font-semibold text-yellow-800">⚠️ Unutma!</p>
-                            <p className="text-sm">Bir sayının çarpanları sınırlıdır ve sayıdan büyük olamaz. Ancak katları sonsuzdur ve sayıdan küçük olamaz.</p>
-                        </div>
-                    </div>
-                ),
-                exercises: [
-                    {
-                        question: "Aşağıdakilerden hangisi 15'in bir çarpanıdır (tam bölenidir)?",
-                        options: ["2", "5", "10", "30"],
-                        correctAnswer: 1, // index of "5"
-                        explanation: "15 sayısı 5'e kalansız bölünür (15 ÷ 5 = 3). 30 bir çarpandır değil, kattır."
-                    },
-                    {
-                        question: "Aşağıdakilerden hangisi 7'nin katlarından biri DEĞİLDİR?",
-                        options: ["14", "21", "27", "35"],
-                        correctAnswer: 2,
-                        explanation: "7'nin katları: 7, 14, 21, 28, 35... 27 sayısı 7'nin bir katı değildir."
-                    },
-                    {
-                        question: "Hangi sayı hem 4'ün bir katı hem de 24'ün bir çarpanıdır?",
-                        options: ["8", "12", "16", "20"],
-                        correctAnswer: 1,
-                        explanation: "12 sayısı 4'ün katıdır (4x3=12) ve aynı zamanda 24'ü kalansız böler (24 ÷ 12 = 2)."
-                    }
-                ]
+                    )
+                },
+                exercises: {
+                    tr: [
+                        { question: "Aşağıdakilerden hangisi 15'in bir çarpanıdır (tam bölenidir)?", options: ["2", "5", "10", "30"], correctAnswer: 1, explanation: "15 sayısı 5'e kalansız bölünür (15 ÷ 5 = 3). 30 bir çarpandır değil, kattır." },
+                        { question: "Aşağıdakilerden hangisi 7'nin katlarından biri DEĞİLDİR?", options: ["14", "21", "27", "35"], correctAnswer: 2, explanation: "7'nin katları: 7, 14, 21, 28, 35... 27 sayısı 7'nin bir katı değildir." },
+                        { question: "Hangi sayı hem 4'ün bir katı hem de 24'ün bir çarpanıdır?", options: ["8", "12", "16", "20"], correctAnswer: 1, explanation: "12 sayısı 4'ün katıdır (4x3=12) ve aynı zamanda 24'ü kalansız böler (24 ÷ 12 = 2)." }
+                    ],
+                    de: [
+                        { question: "Welche der folgenden Zahlen ist ein Teiler von 15?", options: ["2", "5", "10", "30"], correctAnswer: 1, explanation: "15 ist restlos durch 5 teilbar (15 ÷ 5 = 3). 30 ist ein Vielfaches, kein Teiler." },
+                        { question: "Welche der folgenden Zahlen ist KEIN Vielfaches von 7?", options: ["14", "21", "27", "35"], correctAnswer: 2, explanation: "Die Vielfachen von 7 sind: 7, 14, 21, 28, 35... 27 ist kein Vielfaches von 7." },
+                        { question: "Welche Zahl ist sowohl ein Vielfaches von 4 als auch ein Teiler von 24?", options: ["8", "12", "16", "20"], correctAnswer: 1, explanation: "12 ist ein Vielfaches von 4 (4x3=12) und auch ein Teiler von 24 (24 ÷ 12 = 2)." }
+                    ]
+                }
             },
             {
                 id: 'kurallar',
-                title: 'Bölünebilme Kuralları',
                 icon: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z',
                 color: 'purple',
-                content: (
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Bölünebilme Kuralları</h2>
-                        <p className="text-gray-700">İşlemleri hızlandırmak için bölme yapmadan bir sayının başka bir sayıya tam bölünüp bölünmediğini anlayabiliriz.</p>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">2'ye:</span> Son rakamı çift olmalı (0, 2, 4, 6, 8). <br/><span className="text-sm text-gray-500">Örn: 348</span>
-                            </div>
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">3'e:</span> Rakamları toplamı 3'ün katı olmalı. <br/><span className="text-sm text-gray-500">Örn: 312 (3+1+2=6)</span>
-                            </div>
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">4'e:</span> Son iki rakamı 4'ün katı veya 00 olmalı. <br/><span className="text-sm text-gray-500">Örn: 1348 (48, 4'e bölünür)</span>
-                            </div>
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">5'e:</span> Son rakamı 0 veya 5 olmalı. <br/><span className="text-sm text-gray-500">Örn: 475, 120</span>
-                            </div>
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">6'ya:</span> Hem 2'ye hem de 3'e tam bölünmeli. <br/><span className="text-sm text-gray-500">Örn: 342 (Çift ve toplamı 9)</span>
-                            </div>
-                            <div className="bg-white p-3 rounded shadow-sm border border-gray-200">
-                                <span className="font-bold text-xl text-purple-600">9'a:</span> Rakamları toplamı 9'un katı olmalı. <br/><span className="text-sm text-gray-500">Örn: 279 (2+7+9=18)</span>
+                title: { tr: 'Bölünebilme Kuralları', de: 'Teilbarkeitsregeln' },
+                content: {
+                    tr: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Bölünebilme Kuralları</h2>
+                            <p className="text-gray-700">İşlemleri hızlandırmak için bölme yapmadan bir sayının başka bir sayıya tam bölünüp bölünmediğini anlayabiliriz.</p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">2'ye:</span> Son rakamı çift olmalı (0, 2, 4, 6, 8).</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">3'e:</span> Rakamları toplamı 3'ün katı olmalı.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">4'e:</span> Son iki rakamı 4'ün katı veya 00 olmalı.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">5'e:</span> Son rakamı 0 veya 5 olmalı.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">6'ya:</span> Hem 2'ye hem de 3'e tam bölünmeli.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">9'a:</span> Rakamları toplamı (Quersumme) 9'un katı olmalı.</div>
                             </div>
                         </div>
-                    </div>
-                ),
-                exercises: [
-                    {
-                        question: "4527 sayısı hangi sayıya kalansız TAM bölünür?",
-                        options: ["2", "3", "5", "10"],
-                        correctAnswer: 1,
-                        explanation: "Son rakamı tek olduğu için 2'ye bölünmez. Rakamları toplamı 4+5+2+7 = 18'dir. 18 sayısı 3'e bölündüğü için 4527 sayısı 3'e tam bölünür."
-                    },
-                    {
-                        question: "Hangi sayı hem 2'ye hem de 5'e kalansız bölünür?",
-                        options: ["125", "342", "560", "995"],
-                        correctAnswer: 2,
-                        explanation: "Hem 2'ye hem 5'e bölünebilen bir sayının son rakamı 0 olmak zorundadır. Doğru cevap 560."
-                    },
-                    {
-                        question: "3_6 sayısının 9'a tam bölünebilmesi için boşluğa hangi rakam gelmelidir?",
-                        options: ["0", "3", "6", "9"],
-                        correctAnswer: 3,
-                        explanation: "Rakamları toplamı 9'un katı olmalı. 3 + _ + 6 = 9 + _. Bu toplamın 9'un katı (18) olması için boşluğa 9 gelmelidir."
-                    }
-                ]
+                    ),
+                    de: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Teilbarkeitsregeln</h2>
+                            <p className="text-gray-700">Um Rechnungen zu beschleunigen, können wir Teilbarkeitsregeln anwenden, ohne die Division komplett durchzuführen.</p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 2:</span> Letzte Ziffer ist 0, 2, 4, 6 oder 8.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 3:</span> Quersumme ist durch 3 teilbar.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 4:</span> Letzten 2 Ziffern sind durch 4 teilbar.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 5:</span> Letzte Ziffer ist 0 oder 5.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 6:</span> Durch 2 UND durch 3 teilbar.</div>
+                                <div className="bg-white p-3 rounded shadow-sm border border-gray-200"><span className="font-bold text-xl text-purple-600">Durch 9:</span> Quersumme ist durch 9 teilbar.</div>
+                            </div>
+                        </div>
+                    )
+                },
+                exercises: {
+                    tr: [
+                        { question: "4527 sayısı hangi sayıya kalansız TAM bölünür?", options: ["2", "3", "5", "10"], correctAnswer: 1, explanation: "Son rakamı tek olduğu için 2'ye bölünmez. Rakamları toplamı 4+5+2+7 = 18'dir. 18 sayısı 3'e bölündüğü için 4527 sayısı 3'e tam bölünür." },
+                        { question: "Hangi sayı hem 2'ye hem de 5'e kalansız bölünür?", options: ["125", "342", "560", "995"], correctAnswer: 2, explanation: "Hem 2'ye hem 5'e bölünebilen bir sayının son rakamı 0 olmak zorundadır. Doğru cevap 560." },
+                        { question: "3_6 sayısının 9'a tam bölünebilmesi için boşluğa hangi rakam gelmelidir?", options: ["0", "3", "6", "9"], correctAnswer: 3, explanation: "Rakamları toplamı 9'un katı olmalı. 3 + _ + 6 = 9 + _. Bu toplamın 9'un katı (18) olması için boşluğa 9 gelmelidir." }
+                    ],
+                    de: [
+                        { question: "Durch welche der folgenden Zahlen ist 4527 restlos teilbar?", options: ["2", "3", "5", "10"], correctAnswer: 1, explanation: "Die letzte Ziffer ist ungerade (nicht durch 2). Quersumme: 4+5+2+7 = 18. 18 ist durch 3 teilbar, also ist 4527 durch 3 teilbar." },
+                        { question: "Welche Zahl ist sowohl durch 2 als auch durch 5 restlos teilbar?", options: ["125", "342", "560", "995"], correctAnswer: 2, explanation: "Eine Zahl, die durch 2 und 5 teilbar ist, muss auf 0 enden. Die richtige Antwort ist 560." },
+                        { question: "Welche Ziffer muss in die Lücke der Zahl 3_6 eingesetzt werden, damit sie durch 9 teilbar ist?", options: ["0", "3", "6", "9"], correctAnswer: 3, explanation: "Die Quersumme muss durch 9 teilbar sein. 3 + _ + 6 = 9 + _. Damit dies ein Vielfaches von 9 (nämlich 18) wird, muss eine 9 eingesetzt werden." }
+                    ]
+                }
             },
             {
                 id: 'asal',
-                title: 'Asal Sayılar',
                 icon: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z',
                 color: 'emerald',
-                content: (
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Asal Sayılar</h2>
-                        <p className="text-gray-700"><strong>Asal sayı</strong>, yalnızca 1'e ve kendisine kalansız bölünebilen, 1'den büyük doğal sayılardır.</p>
-                        
-                        <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-200">
-                            <h3 className="font-semibold text-emerald-800 mb-2">Önemli Kurallar:</h3>
-                            <ul className="list-disc list-inside space-y-1 text-emerald-900">
-                                <li><strong>1</strong> asal sayı <u>değildir</u> (sadece 1 böleni vardır).</li>
-                                <li>En küçük asal sayı <strong>2</strong>'dir.</li>
-                                <li><strong>2</strong>'den başka çift asal sayı yoktur (çünkü diğer hepsi 2'ye bölünür).</li>
-                            </ul>
+                title: { tr: 'Asal Sayılar', de: 'Primzahlen' },
+                content: {
+                    tr: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Asal Sayılar</h2>
+                            <p className="text-gray-700"><strong>Asal sayı</strong>, yalnızca 1'e ve kendisine kalansız bölünebilen, 1'den büyük doğal sayılardır.</p>
+                            <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-200">
+                                <h3 className="font-semibold text-emerald-800 mb-2">Önemli Kurallar:</h3>
+                                <ul className="list-disc list-inside space-y-1 text-emerald-900">
+                                    <li><strong>1</strong> asal sayı <u>değildir</u> (sadece 1 böleni vardır).</li>
+                                    <li>En küçük asal sayı <strong>2</strong>'dir.</li>
+                                    <li><strong>2</strong>'den başka çift asal sayı yoktur.</li>
+                                </ul>
+                            </div>
                         </div>
-                        
-                        <p className="text-gray-700 mt-2"><strong>100'e kadar olan bazı asal sayılar:</strong></p>
-                        <div className="flex flex-wrap gap-2">
-                            {[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31].map(n => (
-                                <span key={n} className="bg-white border border-gray-300 px-3 py-1 rounded-full text-gray-700 font-mono font-bold shadow-sm">{n}</span>
-                            ))}
-                            <span className="px-2 py-1 text-gray-500">...</span>
+                    ),
+                    de: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">Primzahlen</h2>
+                            <p className="text-gray-700">Eine <strong>Primzahl</strong> ist eine natürliche Zahl, die genau zwei verschiedene Teiler hat: die 1 und sich selbst.</p>
+                            <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-200">
+                                <h3 className="font-semibold text-emerald-800 mb-2">Wichtige Regeln:</h3>
+                                <ul className="list-disc list-inside space-y-1 text-emerald-900">
+                                    <li><strong>1</strong> ist <u>keine</u> Primzahl (sie hat nur einen Teiler).</li>
+                                    <li>Die kleinste Primzahl ist die <strong>2</strong>.</li>
+                                    <li><strong>2</strong> ist die einzige gerade Primzahl. Alle anderen sind durch 2 teilbar.</li>
+                                </ul>
+                            </div>
                         </div>
-                    </div>
-                ),
-                exercises: [
-                    {
-                        question: "Aşağıdaki sayılardan hangisi bir asal sayıdır?",
-                        options: ["1", "9", "51", "53"],
-                        correctAnswer: 3,
-                        explanation: "1 asal değildir. 9 (3'e bölünür) ve 51 (3x17) asal değildir. 53 yalnızca 1'e ve 53'e bölünür, asaldır."
-                    },
-                    {
-                        question: "İki asal sayının toplamı 40'tır. Bu sayılardan biri 10'dan küçüktür. Bu sayılar hangileri olabilir?",
-                        options: ["3 ve 37", "5 ve 35", "7 ve 33", "9 ve 31"],
-                        correctAnswer: 0,
-                        explanation: "3 ve 37 ikisi de asaldır ve toplamları 40'tır. Diğer şıklarda 35, 33 veya 9 asal sayı değildir."
-                    },
-                    {
-                        question: "Leon şöyle diyor: '9 bir asal sayıdır çünkü 2'ye bölünemez.' Leon'un hatası nedir?",
-                        options: [
-                            "9 çifttir, o yüzden 2'ye bölünür.", 
-                            "9, 3'e tam bölünür, bu yüzden 2'den fazla çarpanı vardır.", 
-                            "9 asaldır, Leon haklıdır.", 
-                            "En büyük asal sayı 7'dir."
-                        ],
-                        correctAnswer: 1,
-                        explanation: "Bir sayının asal olması için sadece tek olmaması yetmez. 9'un çarpanları 1, 3 ve 9'dur (2'den fazla çarpanı var), yani asal değildir."
-                    }
-                ]
+                    )
+                },
+                exercises: {
+                    tr: [
+                        { question: "Aşağıdaki sayılardan hangisi bir asal sayıdır?", options: ["1", "9", "51", "53"], correctAnswer: 3, explanation: "1 asal değildir. 9 (3'e bölünür) ve 51 (3x17) asal değildir. 53 yalnızca 1'e ve 53'e bölünür, asaldır." },
+                        { question: "İki asal sayının toplamı 40'tır. Bu sayılardan biri 10'dan küçüktür. Bu sayılar hangileri olabilir?", options: ["3 ve 37", "5 ve 35", "7 ve 33", "9 ve 31"], correctAnswer: 0, explanation: "3 ve 37 ikisi de asaldır ve toplamları 40'tır. Diğer şıklarda 35, 33 veya 9 asal sayı değildir." },
+                        { question: "Leon şöyle diyor: '9 bir asal sayıdır çünkü 2'ye bölünemez.' Leon'un hatası nedir?", options: ["9 çifttir, o yüzden 2'ye bölünür.", "9, 3'e tam bölünür, bu yüzden 2'den fazla çarpanı vardır.", "9 asaldır, Leon haklıdır.", "En büyük asal sayı 7'dir."], correctAnswer: 1, explanation: "Bir sayının asal olması için sadece tek olmaması yetmez. 9'un çarpanları 1, 3 ve 9'dur (2'den fazla çarpanı var), yani asal değildir." }
+                    ],
+                    de: [
+                        { question: "Welche der folgenden Zahlen ist eine Primzahl?", options: ["1", "9", "51", "53"], correctAnswer: 3, explanation: "1 ist keine Primzahl. 9 (teilbar durch 3) und 51 (3x17) sind keine Primzahlen. 53 ist nur durch 1 und 53 teilbar, also eine Primzahl." },
+                        { question: "Die Summe zweier Primzahlen ist 40. Eine der Primzahlen ist kleiner als 10. Welche Zahlen könnten das sein?", options: ["3 und 37", "5 und 35", "7 und 33", "9 und 31"], correctAnswer: 0, explanation: "3 und 37 sind beide Primzahlen und ergeben zusammen 40. In den anderen Optionen sind 35, 33 oder 9 keine Primzahlen." },
+                        { question: "Leon behauptet: '9 ist eine Primzahl, weil man 9 nicht durch 2 teilen kann.' Was ist sein Fehler?", options: ["9 ist gerade, also durch 2 teilbar.", "9 ist durch 3 teilbar und hat somit mehr als 2 Teiler.", "9 ist eine Primzahl, Leon hat recht.", "Die größte Primzahl ist 7."], correctAnswer: 1, explanation: "Ungerade zu sein reicht für eine Primzahl nicht aus. Die Teiler von 9 sind 1, 3 und 9. Sie hat mehr als zwei Teiler und ist somit keine Primzahl." }
+                    ]
+                }
             },
             {
                 id: 'ebob-ekok',
-                title: 'EBOB ve EKOK',
                 icon: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
                 color: 'amber',
-                content: (
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">EBOB (ggT) ve EKOK (kgV)</h2>
-                        
-                        <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-amber-500">
-                            <h3 className="font-bold text-lg text-amber-700">En Büyük Ortak Bölen (EBOB / ggT)</h3>
-                            <p className="text-sm mt-1 mb-2 text-gray-600">İki veya daha fazla sayıyı aynı anda bölebilen en büyük sayıdır. Genellikle <strong>"büyük parçalara ayırma", "kesme", "paylaştırma"</strong> problemlerinde kullanılır.</p>
-                            <div className="bg-gray-50 p-2 rounded text-sm font-mono">
-                                EBOB(18, 24) = ? <br/>
-                                18'in bölenleri: 1, 2, 3, 6, 9, 18 <br/>
-                                24'ün bölenleri: 1, 2, 3, 4, 6, 8, 12, 24 <br/>
-                                Ortak bölenlerin en büyüğü = <strong>6</strong>
+                title: { tr: 'EBOB ve EKOK', de: 'ggT und kgV' },
+                content: {
+                    tr: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">EBOB ve EKOK</h2>
+                            <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-amber-500">
+                                <h3 className="font-bold text-lg text-amber-700">En Büyük Ortak Bölen (EBOB)</h3>
+                                <p className="text-sm mt-1 mb-2 text-gray-600">İki veya daha fazla sayıyı aynı anda bölebilen en büyük sayıdır. Genellikle <strong>"paylaştırma", "kesme"</strong> problemlerinde kullanılır.</p>
+                            </div>
+                            <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-500 mt-4">
+                                <h3 className="font-bold text-lg text-indigo-700">En Küçük Ortak Kat (EKOK)</h3>
+                                <p className="text-sm mt-1 mb-2 text-gray-600">İki veya daha fazla sayının katı olan en küçük sayıdır. Genellikle <strong>"nöbet tutma", "aynı anda zil çalma"</strong> problemlerinde kullanılır.</p>
                             </div>
                         </div>
-
-                        <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-500 mt-4">
-                            <h3 className="font-bold text-lg text-indigo-700">En Küçük Ortak Kat (EKOK / kgV)</h3>
-                            <p className="text-sm mt-1 mb-2 text-gray-600">İki veya daha fazla sayının katı olan en küçük sayıdır. Genellikle <strong>"nöbet tutma", "aynı anda zil çalma", "parçaları birleştirme"</strong> problemlerinde kullanılır.</p>
-                            <div className="bg-gray-50 p-2 rounded text-sm font-mono">
-                                EKOK(4, 6) = ? <br/>
-                                4'ün katları: 4, 8, 12, 16, 20... <br/>
-                                6'nın katları: 6, 12, 18, 24... <br/>
-                                Ortak katların en küçüğü = <strong>12</strong>
+                    ),
+                    de: (
+                        <div className="space-y-4">
+                            <h2 className="text-2xl font-bold text-gray-800 border-b pb-2">ggT und kgV</h2>
+                            <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-amber-500">
+                                <h3 className="font-bold text-lg text-amber-700">Größter gemeinsamer Teiler (ggT)</h3>
+                                <p className="text-sm mt-1 mb-2 text-gray-600">Der größte dieser gemeinsamen Teiler zweier Zahlen. Wird normalerweise bei Problemen wie <strong>"Aufteilen", "Zerschneiden" oder "Verteilen"</strong> verwendet.</p>
+                            </div>
+                            <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-500 mt-4">
+                                <h3 className="font-bold text-lg text-indigo-700">Kleinstes gemeinsames Vielfaches (kgV)</h3>
+                                <p className="text-sm mt-1 mb-2 text-gray-600">Das kleinste gemeinsame Vielfache zweier Zahlen (außer 0). Wird oft bei <strong>"gleichzeitigem Blinken" oder "Treffpunkt"</strong>-Problemen verwendet.</p>
                             </div>
                         </div>
-                    </div>
-                ),
-                exercises: [
-                    {
-                        question: "A otobüsü 15 dakikada bir, B otobüsü 20 dakikada bir hareket etmektedir. İkisi aynı anda saat 08:00'de hareket ettikten sonra, ilk kez saat kaçta tekrar aynı anda hareket ederler?",
-                        options: ["08:35", "08:45", "09:00", "09:20"],
-                        correctAnswer: 2,
-                        explanation: "Bu bir EKOK problemidir. EKOK(15, 20) = 60 dakikadır. 60 dakika = 1 saat. 08:00 + 1 saat = 09:00'da tekrar beraber hareket ederler."
-                    },
-                    {
-                        question: "Genişliği 48 cm ve uzunluğu 72 cm olan dikdörtgen şeklindeki bir alan, hiç boşluk kalmayacak şekilde eşit büyüklükteki EN BÜYÜK kare fayanslarla kaplanacaktır. Kare fayansın bir kenarı kaç cm olmalıdır?",
-                        options: ["8 cm", "12 cm", "24 cm", "36 cm"],
-                        correctAnswer: 2,
-                        explanation: "Bu bir EBOB (bölme/kesme) problemidir. EBOB(48, 72) hesaplanmalıdır. Ortak bölenlerin en büyüğü 24'tür."
-                    },
-                    {
-                        question: "Hangi seçenekteki işlem doğrudur?",
-                        options: ["EBOB(12, 16) = 4", "EKOK(3, 5) = 8", "EBOB(20, 30) = 5", "EKOK(6, 9) = 36"],
-                        correctAnswer: 0,
-                        explanation: "EBOB(12, 16) = 4 doğrudur. EKOK(3,5)=15 olmalı, EBOB(20,30)=10 olmalı, EKOK(6,9)=18 olmalıdır."
-                    }
-                ]
+                    )
+                },
+                exercises: {
+                    tr: [
+                        { question: "A otobüsü 15 dakikada bir, B otobüsü 20 dakikada bir hareket etmektedir. İkisi aynı anda saat 08:00'de hareket ettikten sonra, ilk kez saat kaçta tekrar aynı anda hareket ederler?", options: ["08:35", "08:45", "09:00", "09:20"], correctAnswer: 2, explanation: "Bu bir EKOK problemidir. EKOK(15, 20) = 60 dakikadır. 60 dakika = 1 saat. 08:00 + 1 saat = 09:00'da tekrar beraber hareket ederler." },
+                        { question: "Genişliği 48 cm ve uzunluğu 72 cm olan dikdörtgen şeklindeki bir alan, eşit büyüklükteki EN BÜYÜK kare fayanslarla kaplanacaktır. Kare fayansın bir kenarı kaç cm olmalıdır?", options: ["8 cm", "12 cm", "24 cm", "36 cm"], correctAnswer: 2, explanation: "Bu bir EBOB (bölme/kesme) problemidir. EBOB(48, 72) hesaplanmalıdır. Ortak bölenlerin en büyüğü 24'tür." },
+                        { question: "Hangi seçenekteki işlem doğrudur?", options: ["EBOB(12, 16) = 4", "EKOK(3, 5) = 8", "EBOB(20, 30) = 5", "EKOK(6, 9) = 36"], correctAnswer: 0, explanation: "EBOB(12, 16) = 4 doğrudur. Diğerleri yanlıştır." }
+                    ],
+                    de: [
+                        { question: "Bus A fährt alle 15 Minuten, Bus B alle 20 Minuten. Um 08:00 Uhr fahren beide gleichzeitig ab. Wann fahren sie das nächste Mal gleichzeitig ab?", options: ["08:35 Uhr", "08:45 Uhr", "09:00 Uhr", "09:20 Uhr"], correctAnswer: 2, explanation: "Das ist ein kgV-Problem. Das kgV(15, 20) = 60 Minuten. 60 Minuten = 1 Stunde. 08:00 + 1 Stunde = 09:00 Uhr." },
+                        { question: "Ein rechteckiger Raum (48 cm breit, 72 cm lang) soll lückenlos mit den größtmöglichen quadratischen Kacheln ausgelegt werden. Wie lang ist die Seite einer solchen Kachel?", options: ["8 cm", "12 cm", "24 cm", "36 cm"], correctAnswer: 2, explanation: "Dies ist ein ggT-Problem (Aufteilen/Zerschneiden). Wir berechnen den ggT(48, 72). Der größte gemeinsame Teiler ist 24." },
+                        { question: "Welche der folgenden Aussagen ist korrekt?", options: ["ggT(12, 16) = 4", "kgV(3, 5) = 8", "ggT(20, 30) = 5", "kgV(6, 9) = 36"], correctAnswer: 0, explanation: "ggT(12, 16) = 4 ist korrekt. Die anderen Aussagen sind rechnerisch falsch." }
+                    ]
+                }
             }
         ];
-    </script>
 
-    <script type="text/babel">
         // --- REACT COMPONENTS ---
 
         // SVG Icons component
@@ -289,21 +323,23 @@
         );
 
         // Quiz / Exercises Component
-        const InteractiveQuiz = ({ exercises, onComplete }) => {
+        const InteractiveQuiz = ({ exercises, lang, onComplete }) => {
             const [currentQIndex, setCurrentQIndex] = React.useState(0);
             const [selectedOption, setSelectedOption] = React.useState(null);
             const [isAnswered, setIsAnswered] = React.useState(false);
             const [score, setScore] = React.useState(0);
             const [showResults, setShowResults] = React.useState(false);
 
-            // Reset quiz when topic changes
+            const locale = t[lang]; // active translations
+
+            // Reset quiz when topic changes or language changes
             React.useEffect(() => {
                 setCurrentQIndex(0);
                 setSelectedOption(null);
                 setIsAnswered(false);
                 setScore(0);
                 setShowResults(false);
-            }, [exercises]);
+            }, [exercises, lang]);
 
             const handleOptionClick = (index) => {
                 if (isAnswered) return;
@@ -332,8 +368,8 @@
                         <div className="w-20 h-20 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-4">
                             <Icon path="M5 13l4 4L19 7" className="w-10 h-10 text-green-600" />
                         </div>
-                        <h3 className="text-2xl font-bold text-gray-800 mb-2">Tebrikler!</h3>
-                        <p className="text-gray-600 mb-6">Bu bölümdeki testleri tamamladın.</p>
+                        <h3 className="text-2xl font-bold text-gray-800 mb-2">{locale.congrats}</h3>
+                        <p className="text-gray-600 mb-6">{locale.completedText}</p>
                         <div className="text-4xl font-black text-indigo-600 mb-6">
                             {score} / {exercises.length}
                         </div>
@@ -347,7 +383,7 @@
                             }}
                             className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-full transition-colors"
                         >
-                            Tekrar Çöz
+                            {locale.retryBtn}
                         </button>
                     </div>
                 );
@@ -358,8 +394,8 @@
             return (
                 <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 slide-in">
                     <div className="flex justify-between items-center mb-4">
-                        <h3 className="text-lg font-bold text-gray-800">Soru {currentQIndex + 1} / {exercises.length}</h3>
-                        <span className="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Egzersiz</span>
+                        <h3 className="text-lg font-bold text-gray-800">{locale.question} {currentQIndex + 1} / {exercises.length}</h3>
+                        <span className="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">{locale.exercise}</span>
                     </div>
                     
                     <p className="text-gray-800 font-medium text-lg mb-6 leading-relaxed">
@@ -400,7 +436,7 @@
                     {isAnswered && (
                         <div className={`mt-6 p-4 rounded-lg slide-in ${selectedOption === q.correctAnswer ? 'bg-green-100 border border-green-200' : 'bg-red-100 border border-red-200'}`}>
                             <p className="font-bold mb-1">
-                                {selectedOption === q.correctAnswer ? '🎉 Doğru!' : '❌ Yanlış!'}
+                                {selectedOption === q.correctAnswer ? locale.correct : locale.wrong}
                             </p>
                             <p className="text-sm text-gray-800">{q.explanation}</p>
                             
@@ -408,7 +444,7 @@
                                 onClick={nextQuestion}
                                 className="mt-4 bg-gray-900 hover:bg-gray-800 text-white font-medium py-2 px-5 rounded-lg w-full transition-colors"
                             >
-                                {currentQIndex < exercises.length - 1 ? 'Sıradaki Soru →' : 'Sonuçları Gör'}
+                                {currentQIndex < exercises.length - 1 ? locale.nextBtn : locale.resultsBtn}
                             </button>
                         </div>
                     )}
@@ -418,10 +454,16 @@
 
         // Main App Component
         const App = () => {
+            const [lang, setLang] = React.useState('tr');
             const [activeLessonId, setActiveLessonId] = React.useState(lessonsData[0].id);
             const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
             const activeLesson = lessonsData.find(l => l.id === activeLessonId);
+            const locale = t[lang];
+
+            const toggleLanguage = () => {
+                setLang(prev => prev === 'tr' ? 'de' : 'tr');
+            };
 
             return (
                 <div className="flex flex-col md:flex-row min-h-screen bg-gray-100 font-sans">
@@ -430,25 +472,39 @@
                     <div className="md:hidden bg-indigo-600 text-white p-4 flex justify-between items-center shadow-md z-20">
                         <h1 className="font-bold text-lg flex items-center gap-2">
                             <Icon path="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" className="w-6 h-6"/>
-                            Matematik App
+                            {locale.appTitle}
                         </h1>
-                        <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-                            <Icon path="M4 6h16M4 12h16M4 18h16" className="w-7 h-7" />
-                        </button>
+                        <div className="flex gap-4">
+                            <button onClick={toggleLanguage} className="font-bold text-sm bg-indigo-500 px-2 py-1 rounded">
+                                {locale.langToggle}
+                            </button>
+                            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                                <Icon path="M4 6h16M4 12h16M4 18h16" className="w-7 h-7" />
+                            </button>
+                        </div>
                     </div>
 
                     {/* Sidebar Navigation */}
                     <nav className={`${isMobileMenuOpen ? 'block' : 'hidden'} md:block w-full md:w-72 bg-white shadow-xl z-10 flex-shrink-0 md:h-screen md:sticky md:top-0`}>
                         <div className="p-6 hidden md:block">
-                            <h1 className="font-black text-2xl text-indigo-600 flex items-center gap-2">
-                                <Icon path="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" className="w-8 h-8"/>
-                                MathQuiz
-                            </h1>
-                            <p className="text-xs text-gray-500 mt-1 uppercase tracking-wider font-semibold">Bölünebilme & Asal Sayılar</p>
+                            <div className="flex justify-between items-start mb-1">
+                                <h1 className="font-black text-2xl text-indigo-600 flex items-center gap-2">
+                                    <Icon path="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" className="w-8 h-8"/>
+                                    {locale.appTitle}
+                                </h1>
+                                <button 
+                                    onClick={toggleLanguage}
+                                    title={locale.langSwitchText}
+                                    className="bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold py-1 px-2 rounded-md transition-colors"
+                                >
+                                    {locale.langToggle}
+                                </button>
+                            </div>
+                            <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">{locale.subtitle}</p>
                         </div>
                         
                         <div className="p-4 space-y-2">
-                            <p className="text-xs text-gray-400 font-bold uppercase mb-4 ml-2">Konular</p>
+                            <p className="text-xs text-gray-400 font-bold uppercase mb-4 ml-2">{locale.topics}</p>
                             {lessonsData.map(lesson => (
                                 <button
                                     key={lesson.id}
@@ -465,7 +521,7 @@
                                     <div className={`p-2 rounded-lg ${activeLessonId === lesson.id ? 'bg-indigo-100' : 'bg-gray-100'}`}>
                                         <Icon path={lesson.icon} className="w-5 h-5" />
                                     </div>
-                                    <span className="text-left leading-tight">{lesson.title}</span>
+                                    <span className="text-left leading-tight">{lesson.title[lang]}</span>
                                 </button>
                             ))}
                         </div>
@@ -477,9 +533,9 @@
                         {/* Header showing current topic title */}
                         <header className="mb-8 slide-in">
                             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">
-                                {activeLesson.title}
+                                {activeLesson.title[lang]}
                             </h2>
-                            <p className="text-gray-500 font-medium">Konu Anlatımı ve İnteraktif Egzersizler</p>
+                            <p className="text-gray-500 font-medium">{locale.theoryDesc}</p>
                         </header>
 
                         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -489,10 +545,10 @@
                                 <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-200 slide-in">
                                     <div className="flex items-center gap-2 mb-6 text-indigo-600">
                                         <Icon path="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" className="w-6 h-6" />
-                                        <h3 className="font-bold text-lg uppercase tracking-wider">Konu Anlatımı</h3>
+                                        <h3 className="font-bold text-lg uppercase tracking-wider">{locale.theory}</h3>
                                     </div>
                                     <div className="prose prose-indigo max-w-none text-gray-700">
-                                        {activeLesson.content}
+                                        {activeLesson.content[lang]}
                                     </div>
                                 </div>
                             </div>
@@ -500,7 +556,7 @@
                             {/* Right Column: Interactive Quiz */}
                             <div className="lg:col-span-2">
                                 <div className="sticky top-8">
-                                    <InteractiveQuiz exercises={activeLesson.exercises} />
+                                    <InteractiveQuiz exercises={activeLesson.exercises[lang]} lang={lang} />
                                 </div>
                             </div>
                         </div>
