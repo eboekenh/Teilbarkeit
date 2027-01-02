@@ -454,12 +454,13 @@
 
         // Main App Component
         const App = () => {
-            const [lang, setLang] = React.useState('tr');
+            const [lang, setLang] = React.useState((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'de');
             const [activeLessonId, setActiveLessonId] = React.useState(lessonsData[0].id);
             const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
             const activeLesson = lessonsData.find(l => l.id === activeLessonId);
             const locale = t[lang];
+            React.useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
             const toggleLanguage = () => {
                 setLang(prev => prev === 'tr' ? 'de' : 'tr');
