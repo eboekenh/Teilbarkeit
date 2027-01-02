@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bölünebilme & Asal Sayılar Öğrenme App'i</title>
+    <title>Teilbarkeit und Primzahlen</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -460,7 +460,10 @@
 
             const activeLesson = lessonsData.find(l => l.id === activeLessonId);
             const locale = t[lang];
-            React.useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+            React.useEffect(() => {
+                document.documentElement.lang = lang;
+                document.title = lang === 'tr' ? 'Bölünebilme ve Asal Sayılar' : 'Teilbarkeit und Primzahlen';
+            }, [lang]);
 
             const toggleLanguage = () => {
                 setLang(prev => prev === 'tr' ? 'de' : 'tr');
